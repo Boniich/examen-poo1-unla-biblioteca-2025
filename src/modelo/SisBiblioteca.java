@@ -78,11 +78,11 @@ public class SisBiblioteca {
 	public boolean agregarPrestamo(LocalDate fechaPrestamo, Estudiante estudiante, Libro libro) throws Exception {
 		
 		if(this.traerCantPrestamo(estudiante) == 2) throw new Exception("Error: El estudiante tiene 2 prestamos");
-		
+		//Va en el set de fecha de devolucion (Corregir)
 		LocalDate fechaDevolucion  = fechaPrestamo.plusDays(7);
 		int id = 1;
 		if(!lstPrestamos.isEmpty()) id = lstPrestamos.get(lstPrestamos.size()-1).getId()+1;
-		return lstPrestamos.add(new Prestamo(id,fechaPrestamo,estudiante,libro,fechaDevolucion));
+		return lstPrestamos.add(new Prestamo(id,fechaPrestamo,estudiante,libro,fechaDevolucion)); //No lleva el fechaDevolucion en el constructor
 		
 	}
 	
